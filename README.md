@@ -1,1 +1,1 @@
-This is a personal finance script that connects directly to my RBC Online Banking account, pulls recent transactions and displays them to show my monthly spending. 
+A personal budgeting tool that syncs bank transactions from Plaid, stores them in a local SQLite database, and renders a monthly spending report using a password gated Flask local web app. 
