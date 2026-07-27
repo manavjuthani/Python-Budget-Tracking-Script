@@ -24,5 +24,8 @@ def run_sync():
         cursor = response['next_cursor']
     db.apply_updates(item_id, added, modified, removed, cursor)
 
+
+
+
 if __name__ == "__main__":
     run_sync()

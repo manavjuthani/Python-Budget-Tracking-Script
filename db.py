@@ -1,7 +1,8 @@
 import sqlite3
+from config import DB_PATH
 
 def create_tables():
-    conn = sqlite3.connect("budget.db")
+    conn = sqlite3.connect(DB_PATH)
     
     cursor = conn.cursor()
 
@@ -28,11 +29,11 @@ def create_tables():
     # 4. Save changes and close the connection
     conn.commit()
     conn.close()
-    print("Table created successfully!")
+    # print("Table created successfully!")
 
 
 def get_latest_cursor(item_id):
-    conn = sqlite3.connect("budget.db")
+    conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
     cursor.execute("""
     SELECT cursor from sync_state WHERE item_id = ?""", (item_id,)
@@ -47,7 +48,7 @@ def get_latest_cursor(item_id):
     
 def apply_updates(item_id, added, modified, removed, cursor):
     # insert added and modified transactions into transactions table
-    conn = sqlite3.connect("budget.db")
+    conn = sqlite3.connect(DB_PATH)
     cur = conn.cursor()
 
     # add transactions into table

@@ -1,12 +1,16 @@
 import plaid
 from plaid.api import plaid_api
+import config
+
+clientId = config.PLAID_CLIENT_ID
+secret = config.PLAID_SECRET
 
 # 1. Define configuration settings
 configuration = plaid.Configuration(
     host=plaid.Environment.Sandbox,  # Options: Sandbox, Development, Production
     api_key={
-        'clientId': '6a2bb34f79c3dd000d1a73f4',
-        'secret': '6b38bd6ee307b0b57704e0390bfc83',
+        'clientId': clientId,
+        'secret': secret,
     }
 )
 
