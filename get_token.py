@@ -17,7 +17,7 @@ pt = client.sandbox_public_token_create(SandboxPublicTokenCreateRequest(
     initial_products=[Products("transactions")],
 )).public_token
 
-# exchange link token for access token (this sandbox one is a one time get)
+# exchange link token for access token 
 access_token = client.item_public_token_exchange(
     ItemPublicTokenExchangeRequest(public_token=pt)
 ).access_token
